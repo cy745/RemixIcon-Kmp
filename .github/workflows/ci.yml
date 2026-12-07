@@ -68,6 +68,9 @@ jobs:
       - name: Build core (all targets, no tests)
         run: ./gradlew :core:assemble
 
+      - name: Build Windows x64 library and resource metadata
+        run: ./gradlew :core:compileKotlinMingwX64 :core:generateMetadataFileForMingwX64Publication
+
       - name: Run JVM tests
         run: ./gradlew :core:jvmTest
 

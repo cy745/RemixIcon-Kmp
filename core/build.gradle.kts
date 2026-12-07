@@ -10,10 +10,12 @@ plugins {
     alias(libs.plugins.androidLibrary)
     alias(libs.plugins.vanniktech.publish)
     alias(libs.plugins.dokka)
+    id("com.bitsycore.compose-desktop-native.bridge") version "1.13.0-2"
 }
 
 kotlin {
     jvm()
+    mingwX64()
 
     iosArm64()
     iosSimulatorArm64()
@@ -37,10 +39,8 @@ kotlin {
         commonMain.dependencies {
             implementation(compose.runtime)
             implementation(compose.foundation)
-            implementation(compose.material)
             implementation(compose.ui)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
+            api(compose.components.resources)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
@@ -115,7 +115,7 @@ mavenPublishing {
         }
     }
 
-    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
+    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
     signAllPublications()
 }
 

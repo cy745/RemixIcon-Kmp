@@ -9,8 +9,10 @@ A Kotlin Multiplatform library that wraps [Remix Icon](https://remixicon.com) as
 
 ```kotlin
 // commonMain dependencies
-implementation("io.github.cy745:remixicon-kmp:0.0.4")
+implementation("io.github.cy745:remixicon-kmp:0.0.5")
 ```
+
+Windows x64 原生应用可以继续使用同一套图标 API。该目标使用 [compose-desktop-native](https://github.com/bitsycore/compose-desktop-native) 的 Compose Resources 实现，消费端需要配置其 Maven 仓库和 `1.13.0-2` 桥接插件。
 
 ## 使用
 
