@@ -1,5 +1,6 @@
 pluginManagement {
     repositories {
+        maven(url = "https://maven.bitsycore.com/releases") { content { includeGroupByRegex("com\\.bitsycore(\\..*)?") } }
         maven(url = "https://jitpack.io")
         gradlePluginPortal()
         google()
@@ -10,6 +11,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven(url = "https://maven.bitsycore.com/releases") { content { includeGroupByRegex("com\\.bitsycore(\\..*)?") } }
         maven(url = "https://jitpack.io")
     }
 }
